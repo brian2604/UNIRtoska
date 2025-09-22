@@ -1,0 +1,66 @@
+<app-nav></app-nav>
+<main>
+  <!-- Buscador arriba -->
+  <app-buscador></app-buscador>
+
+  <!-- Contenedor en dos columnas -->
+  <div class="content">
+    <!-- Columna izquierda: Juegos -->
+    <div class="games-grid">
+      <div class="game-card" *ngFor="let game of juegosFiltrados">
+        <a [routerLink]="['/detalles', game.id]">
+          <img [src]="game.img" [alt]="game.titulo" />
+          <div class="game-info">
+            <h4>{{ game.titulo }}</h4>
+            <p>
+              $<span class="precio-original">{{ game.original }}</span
+              >{{ game.precio }}
+            </p>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- <div class="games-grid">
+      @for (game of juegos; track game.id) {
+      <div class="game-card">
+        <a [routerLink]="['/detalles', game.id]">
+          <img [src]="game.img" [alt]="game.titulo" />
+          <div class="game-info">
+            <span class="game-title">{{ game.titulo }}</span>
+            <span class="game-price">{{ game.precio }}</span>
+            <div class="orinal-desc">
+              <span class="precio-original">{{ game.original }}</span>
+              <span class="game-price">{{ game.descuento }}</span>
+            </div>
+          </div>
+        </a>
+      </div>
+      }
+    </div> -->
+
+    <!-- Columna derecha: Filtros -->
+    <aside class="filters">
+      <h3>Filtros por precio</h3>
+      <div>
+        <label>Precio mínimo:</label>
+        <input
+          class="filterInput"
+          type="number"
+          [(ngModel)]="filtroMin"
+          (input)="aplicarFiltros()"
+        />
+      </div>
+      <div>
+        <label>Precio máximo:</label>
+        <input
+          class="filterInput"
+          type="number"
+          [(ngModel)]="filtroMax"
+          (input)="aplicarFiltros()"
+        />
+      </div>
+    </aside>
+  </div>
+</main>
+<app-footer></app-footer>
